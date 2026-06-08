@@ -1,0 +1,55 @@
+<div class="collection-container">
+  <h1>Shirt Collections</h1>
+
+  <button (click)="openScreenshotModal()" class="view-screenshots-btn">
+    View Screenshots
+  </button>
+
+  <div *ngIf="showModal" class="modal-overlay">
+    <div class="modal-content">
+      <button class="modal-close-btn" (click)="closeScreenshotModal()">Close</button>
+      <h3>Your Shirt Screenshots</h3>
+
+      <div class="screenshot-gallery">
+        <div *ngFor="let img of screenshots; let i = index" class="screenshot-item">
+          <img 
+            [src]="img.blob" 
+            alt="Shirt Screenshot" 
+            width="200" 
+            (dblclick)="toggleImageModal(img.blob)" />
+          <button class="delete-icon" (click)="deleteScreenshot(i)">-</button>
+        </div>
+      </div>
+
+      <p *ngIf="screenshots.length === 0" style="text-align:center; color:#888;">
+        No screenshots yet.
+      </p>
+
+      <div class="modal-image-overlay" *ngIf="isImageModalOpen" (dblclick)="closeImageModal()">
+        <img [src]="modalImageUrl" alt="Zoomed Screenshot" />
+        <button class="close-button" (click)="closeImageModal()">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="shirt-grid">
+    <div class="shirt-card" *ngFor="let shirt of shirts"
+         (mouseenter)="shirt.showTryOn = true"
+         (mouseleave)="shirt.showTryOn = false">
+      <img [src]="shirt.imageSrc" [alt]="shirt.name" />
+      <div class="shirt-description">
+        <h3>{{shirt.name}}</h3>
+        <p>{{shirt.description}}</p>
+      </div>
+      <button
+        *ngIf="shirt.showTryOn || tryingOnShirtId === shirt.id"
+        class="try-on-btn"
+        [disabled]="isTryingOn"
+        (click)="tryOnShirt(shirt)">
+        <span *ngIf="tryingOnShirtId === shirt.id" class="spinner"></span>
+        <span *ngIf="tryingOnShirtId !== shirt.id">Try On</span>
+        <span *ngIf="tryingOnShirtId === shirt.id"> Opening...</span>
+      </button>
+    </div>
+  </div>
+</div>

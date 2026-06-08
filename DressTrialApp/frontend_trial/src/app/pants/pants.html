@@ -1,0 +1,55 @@
+<div class="collection-container" style="position: relative;">
+  <h1>Pant Collections</h1>
+
+  <button (click)="openScreenshotModal()" class="view-screenshots-btn">
+    View Screenshots
+  </button>
+
+  <div *ngIf="showModal" class="modal-overlay">
+    <div class="modal-content">
+      <button class="modal-close-btn" (click)="closeScreenshotModal()">Close</button>
+      <h3>Your Pants Screenshots</h3>
+
+      <div class="screenshot-gallery">
+        <div *ngFor="let img of screenshots; let i = index" class="screenshot-item">
+          <img 
+            [src]="img.blob" 
+            alt="Pant Screenshot" 
+            width="200" 
+            (dblclick)="toggleImageModal(img.blob)" />
+          <button class="delete-icon" (click)="deletePantScreenshot(i)">-</button>
+        </div>
+      </div>
+
+      <p *ngIf="screenshots.length === 0" style="text-align:center; color:#888;">
+        No screenshots yet.
+      </p>
+
+      <div class="modal-image-overlay" *ngIf="isImageModalOpen" (dblclick)="closeImageModal()">
+        <img [src]="modalImageUrl" alt="Zoomed Screenshot" />
+        <button class="close-button" (click)="closeImageModal()">Close</button>
+      </div>      
+    </div>
+  </div>
+
+  <div class="pant-grid">
+    <div class="pant-card" *ngFor="let pant of pants"
+         (mouseenter)="pant.showTryOn = true"
+         (mouseleave)="pant.showTryOn = false">
+      <img [src]="pant.imageSrc" [alt]="pant.name" />
+      <div class="pant-description">
+        <h3>{{pant.name}}</h3>
+        <p>{{pant.description}}</p>
+      </div>
+      <button
+        *ngIf="pant.showTryOn || tryingOnPantId === pant.id"
+        class="try-on-btn"
+        [disabled]="isTryingOn"
+        (click)="tryOnPant(pant)">
+        <span *ngIf="tryingOnPantId === pant.id" class="spinner"></span>
+        <span *ngIf="tryingOnPantId !== pant.id">Try On</span>
+        <span *ngIf="tryingOnPantId === pant.id"> Opening...</span>
+      </button>
+    </div>
+  </div>
+</div>

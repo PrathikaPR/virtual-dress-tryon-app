@@ -1,0 +1,37 @@
+<div class="login-container">
+  <h1 class="logo">Virtual Dress Try-On</h1>
+  <div class="login-card">
+
+    <h2>Login</h2>
+
+<div class="message-bar error-bar" *ngIf="errorMsg">
+  <span class="msg-icon">✕</span> {{ errorMsg }}
+</div>
+
+    <label>Email</label>
+    <div class="form-group">
+      <input
+        type="email"
+        [(ngModel)]="email"
+        placeholder="Enter your email"
+        (input)="clearFieldError('email')"
+      />
+    </div>
+
+    <label>Password</label>
+    <div class="form-group">
+      <input
+        type="password"
+        [(ngModel)]="password"
+        placeholder="Enter your password"
+        (input)="clearFieldError('password')"
+      />
+    </div>
+
+    <button class="login-btn" [disabled]="isLoading" (click)="login()">
+      {{ isLoading ? 'Signing in…' : 'Login' }}
+    </button>
+
+    <p class="signup-text">Don't have an account? <a routerLink="/signup">Sign Up</a></p>
+  </div>
+</div>

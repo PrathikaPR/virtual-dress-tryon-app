@@ -1,0 +1,61 @@
+<div class="login-container">
+  <h1 class="logo">Virtual Dress Try-On</h1>
+  <div class="login-card">
+
+    <div class="message-bar success-bar" *ngIf="successMsg">
+      <span class="msg-icon">✓</span> {{ successMsg }}
+    </div>
+
+    <h2>Create Account</h2>
+
+    <div class="message-bar error-bar" *ngIf="errorMsg">
+      <span class="msg-icon">✕</span> {{ errorMsg }}
+    </div>
+
+    <label>Full Name</label>
+    <div class="form-group" [class.has-error]="fieldErrors.fullName">
+      <input
+        type="text"
+        [(ngModel)]="fullName"
+        placeholder="Enter your full name"
+        (input)="clearFieldError('fullName')"
+      />
+    </div>
+
+    <label>Email</label>
+    <div class="form-group" [class.has-error]="fieldErrors.email">
+      <input
+        type="email"
+        [(ngModel)]="email"
+        placeholder="Enter your email"
+        (input)="clearFieldError('email')"
+      />
+    </div>
+
+    <label>Password</label>
+    <div class="form-group">
+      <input
+        type="password"
+        [(ngModel)]="password"
+        placeholder="Enter password"
+        [class.valid-input]="isStrongPassword()"
+      />
+    </div>
+
+    <label>Confirm Password</label>
+    <div class="form-group">
+      <input
+        type="password"
+        [(ngModel)]="confirmPassword"
+        placeholder="Confirm password"
+        [class.valid-input]="passwordsMatch()"
+      />
+    </div>
+
+    <button class="login-btn" [disabled]="isLoading" (click)="signup()">
+      {{ isLoading ? 'Creating account…' : 'Sign Up' }}
+    </button>
+
+    <p class="signup-text">Already have an account? <a routerLink="/login">Login</a></p>
+  </div>
+</div>

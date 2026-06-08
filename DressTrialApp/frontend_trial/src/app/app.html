@@ -1,0 +1,40 @@
+<div class="navbar">
+  <div class="logo-container">
+    <h1 class="logo">Virtual Dress Try-On</h1>
+  </div>
+
+  <div class="menu-toggle" (click)="toggleMenu()">&#9776;</div>
+
+  <ul [class.active]="menuActive" class="nav-links">
+    <li><a routerLink="/home" routerLinkActive="active-link" (click)="closeMenu()">Home</a></li>
+
+    <li>
+      <a (click)="toggleCollections()">Collections ▾</a>
+      <ul [class.show]="isCollectionsOpen">
+        <li><a routerLink="/collections/gown" (click)="closeMenu()">Gowns</a></li>
+        <li><a routerLink="/collections/pants" (click)="closeMenu()">Pants</a></li>
+        <li><a routerLink="/collections/shirt" (click)="closeMenu()">Shirts</a></li>
+        <li><a routerLink="/collections/jewel" (click)="closeMenu()">Jewels</a></li>
+      </ul>
+    </li>
+
+    <li><a routerLink="/about" routerLinkActive="active-link" (click)="closeMenu()">About</a></li>
+
+    <!-- Show username + Logout when logged in -->
+    <ng-container *ngIf="loggedInUser; else showLogin">
+      <li class="user-info">
+        <span class="user-email">👤 {{ loggedInUser }}</span>
+      </li>
+      <li>
+        <a class="logout-btn" (click)="logout()">Logout</a>
+      </li>
+    </ng-container>
+
+    <!-- Show Login link when not logged in -->
+    <ng-template #showLogin>
+      <li><a routerLink="/login" routerLinkActive="active-link" (click)="closeMenu()">Login</a></li>
+    </ng-template>
+  </ul>
+</div>
+
+<router-outlet></router-outlet>

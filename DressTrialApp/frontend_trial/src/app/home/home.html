@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Virtual Try-On Home</title>
+<link rel="stylesheet" href="home.css" />
+</head>
+<body>
+
+<div class="container">
+  <div class="quote">
+    Try On > Transform > Thrive >
+  </div>
+
+  <div class="description">
+    Experience the future of fashion with our virtual try-on app — where style meets innovation, empowering you to explore, customize, and perfect your look effortlessly.
+  </div>
+  
+</div>
+<section class="image-carousel">
+  <button class="arrow prev" aria-label="Previous" (click)="scrollLeft()">&#10094;</button>
+  
+    <div class="image-container" #imageContainer>
+
+    <img src="assets/model1.jpg" alt="Dress 1" />
+    <img src="assets/model3.jpg" alt="Dress 3" />
+    <img src="assets/model15.png" alt="Dress 15" />
+    <img src="assets/model2.jpg" alt="Dress 2" />
+    <img src="assets/model13.png" alt="Dress 13" />
+    <img src="assets/model17.png" alt="Dress 17" />
+    <img src="assets/model16.png" alt="Dress 16" />
+    <img src="assets/model7.png" alt="Dress 7" />
+    <img src="assets/model4.png" alt="Dress 4" />
+    <img src="assets/model6.jpg" alt="Dress 6" />
+    <img src="assets/model8.png" alt="Dress 8" />
+    <img src="assets/model20.png" alt="Dress 20" />
+    <img src="assets/model9.jpg" alt="Dress 9" />
+    <img src="assets/model10.png" alt="Dress 10" />
+    <img src="assets/model11.png" alt="Dress 11" />
+
+  </div>
+  
+  <button class="arrow next" aria-label="Next" (click)="scrollRight()">&#10095;</button>
+</section>
+
+<div class="main-content-wrapper">
+<!-- Usage Guide -->
+  <section class="usage">
+    <h2>How to Use Our Virtual Try-On</h2>
+    <ol>
+      <li>Choose your favorite collection from gowns, shirts, pants, or jewels.</li>
+      <li>Upload or take a live photo using your webcam.</li>
+      <li>Customize sizes and adjust your look with easy controls.</li>
+      <li>Save and share your try-on images effortlessly.</li>
+      <li>Enjoy your personalized fashion experience anytime, anywhere!</li>
+    </ol>
+  </section>
+
+<div class="faq-section" style="max-width:700px; margin:auto; padding:30px; border-radius:15px; color:#eee;">
+  <h2 style="text-align:center; margin-bottom:20px;">Frequently Asked Questions</h2>
+
+  <div>
+    <div class="faq-item" style="margin-bottom:15px;">
+      <strong>How accurate is the virtual try-on feature?</strong>
+    </div>
+    <div class="faq-item" style="margin-bottom:25px;">
+      <p>Our technology uses advanced 3D modeling for high accuracy, but the exact fit may vary depending on fabric and posture.</p>
+    </div>
+  </div>
+
+  <div>
+    <div class="faq-item" style="margin-bottom:15px;">
+      <strong>Can I try on clothes using my phone’s camera?</strong>
+    </div>
+    <div class="faq-item" style="margin-bottom:25px;">
+      <p>Yes, our app supports both desktop webcams and mobile cameras for an on-the-go try-on experience.</p>
+    </div>
+  </div>
+
+  <div>
+    <div class="faq-item" style="margin-bottom:15px;">
+      <strong>Is my uploaded photo saved or shared?</strong>
+    </div>
+    <div class="faq-item" style="margin-bottom:25px;">
+      <p>Your privacy is our priority. Photos are used only locally for try-on and is saved but not shared without your consent.</p>
+    </div>
+  </div>
+
+  <div>
+    <div class="faq-item" style="margin-bottom:15px;">
+      <strong>Do I need special hardware?</strong>
+    </div>
+    <div class="faq-item" style="margin-bottom:25px;">
+      <p>No special hardware is required. A standard webcam or phone camera works seamlessly with our app.</p>
+    </div>
+  </div>
+
+  <div>
+    <div class="faq-item" style="margin-bottom:15px;">
+      <strong>Can I save and share my try-on images?</strong>
+    </div>
+    <div class="faq-item" style="margin-bottom:25px;">
+      <p>Yes, you can easily save your try-on photos with friends and family directly from the app.</p>
+    </div>
+  </div>
+</div>
+</div>
+<!-- Footer -->
+<footer>
+  Contact us: <a href="mailto:support@virtualtryon.com">support@virtualtryon.com</a> | Phone: +1 (555) 123-4567
+</footer>
+
+</body>
+</html>

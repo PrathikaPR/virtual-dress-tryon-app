@@ -1,0 +1,168 @@
+:host {
+  display: block;
+  min-height: 100vh;
+  padding: 3rem 1rem;
+  box-sizing: border-box;
+  font-family: 'Poppins', 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  color: #eee;
+
+  background-image:
+    linear-gradient(135deg, rgba(31, 28, 44, 0.85), rgba(146, 139, 171, 0.85)),
+    url('../../assets/background.png');
+
+  background-repeat: no-repeat;
+  background-position: center center;
+  background-size: cover;
+  background-attachment: fixed;
+  background-blend-mode: overlay;
+}
+
+
+/* Container with translucent background */
+.about-container {
+  max-width: 800px;
+  margin: auto;
+  background: rgba(0, 0, 0, 0.6);
+  border-radius: 12px;
+  padding: 2.5rem 3rem;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.7);
+  backdrop-filter: blur(8px);
+  animation: fadeIn 1s ease forwards;
+}
+
+/* Headings */
+h1, h2 {
+  color: #f39c12;
+  font-weight: 700;
+  transition: color 0.3s ease;
+  cursor: default;
+  user-select: none;
+}
+
+h1:hover, h2:hover {
+  color: #f1c40f;
+  text-shadow: 0 0 15px #f1c40f;
+}
+
+/* Paragraphs and lists */
+p, ul, ol {
+  font-size: 1.1rem;
+  line-height: 1.6;
+  color: #ddd;
+  margin-bottom: 1.25rem;
+}
+
+/* Lists styles */
+.collections-list li, .steps li {
+  margin-bottom: 0.9rem;
+  padding-left: 0.5rem;
+  position: relative;
+}
+
+.collections-list li::before, .steps li::before {
+  content: "▹";
+  position: absolute;
+  left: 0;
+  color: #f39c12;
+  font-weight: bold;
+}
+
+/* Numbered steps styling */
+.steps {
+  counter-reset: step-counter;
+  list-style: none;
+  padding-left: 1rem;
+}
+
+.steps li {
+  counter-increment: step-counter;
+  padding-left: 2rem;
+  position: relative;
+  margin-bottom: 1rem;
+}
+
+.steps li::before {
+  content: counter(step-counter);
+  position: absolute;
+  left: 0;
+  top: 0;
+  color: #f39c12;
+  font-weight: 700;
+  font-size: 1.2rem;
+}
+
+/* Social links */
+.social-links {
+  padding-left: 0;
+  list-style: none;
+  display: flex;
+  gap: 1.5rem;
+  margin-bottom: 1rem;
+}
+
+.social-links li {
+  display: inline-block;
+}
+
+.social-links a {
+  color: #f39c12;
+  text-decoration: none;
+  font-weight: 600;
+  font-size: 1.15rem;
+  transition: color 0.4s ease, transform 0.3s ease;
+}
+
+.social-links a:hover {
+  color: #f1c40f;
+  transform: scale(1.1);
+  text-shadow: 0 0 10px #f1c40f;
+}
+
+/* Email link styling */
+a[href^="mailto:"] {
+  color: #f39c12;
+  font-weight: 600;
+  text-decoration: underline;
+  transition: color 0.3s ease;
+}
+
+a[href^="mailto:"]:hover {
+  color: #f1c40f;
+  text-shadow: 0 0 8px #f1c40f;
+}
+
+/* Intro text */
+.intro {
+  text-align: center;
+  font-size: 1.3rem;
+  margin-bottom: 2rem;
+  font-weight: 500;
+  color: #ddd;
+  font-family:monospace;
+}
+
+/* Closing message */
+.closing {
+  font-weight: 700;
+  font-size: 1.2rem;
+  text-align: center;
+  margin-top: 3rem;
+  color: #f39c12;
+  user-select: none;
+  cursor: default;
+  transition: color 0.3s ease, text-shadow 0.3s ease, transform 0.3s ease;
+  cursor: pointer; /* indicates hoverable */
+}
+
+.closing:hover {
+  color: #f1c40f;
+  text-shadow: 0 0 12px #f1c40f;
+  transform: scale(1.05);
+}
+
+
+/* Animations */
+@keyframes fadeIn {
+  from {opacity: 0; transform: translateY(20px);}
+  to {opacity: 1; transform: translateY(0);}
+}

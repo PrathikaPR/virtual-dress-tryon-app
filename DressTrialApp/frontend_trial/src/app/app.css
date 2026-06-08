@@ -1,0 +1,132 @@
+.navbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 10px 20px;
+  background-color: #222;
+  color: white;
+  box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+  font-family: Georgia, 'Times New Roman', Times, serif;
+}
+
+.logo-container .logo {
+  font-family: 'Brush Script MT', cursive;
+  font-size: 28px;
+  color: #ff4081;
+  cursor: pointer;
+  transition: transform 0.3s ease;
+}
+
+.logo-container .logo:hover {
+  transform: rotate(-5deg) scale(1.1);
+}
+
+.menu-toggle {
+  font-size: 28px;
+  cursor: pointer;
+  display: none;
+}
+
+.nav-links {
+  list-style: none;
+  display: flex;
+  gap: 20px;
+  align-items: center;
+  margin: 0;
+  padding: 0;
+}
+
+.nav-links li {
+  position: relative;
+}
+
+.nav-links li ul {
+  display: none;
+  position: absolute;
+  top: 100%;
+  left: 0;
+  background: #333;
+  flex-direction: column;
+  padding: 5px 0;
+  border-radius: 6px;
+  z-index: 10;
+}
+
+.nav-links li ul.show {
+  display: flex;
+  flex-direction: column;
+}
+
+.nav-links li ul li {
+  margin: 5px 0;
+}
+
+.nav-links li:hover ul {
+  display: flex;
+  flex-direction: column;
+}
+
+.nav-links li a {
+  text-decoration: none;
+  color: white;
+  font-weight: 700;
+  font-size: 18px;
+  padding: 8px 12px;
+  border-radius: 6px;
+  transition: all 0.3s ease;
+}
+
+.nav-links li a:hover {
+  background-color: #ff4081;
+  color: #fff;
+  transform: scale(1.05);
+}
+
+.user-info {
+  display: flex;
+  align-items: center;
+}
+
+.user-email {
+  color: #ffccd5;
+  font-size: 0.9rem;
+  font-weight: 600;
+  padding: 0 8px;
+  white-space: nowrap;
+}
+
+.logout-btn {
+  cursor: pointer;
+  color: #ff6b6b !important;
+  font-weight: 700 !important;
+}
+
+.logout-btn:hover {
+  color: #ff4444 !important;
+  background-color: transparent !important;
+  transform: scale(1.05);
+}
+
+/* Mobile */
+@media (max-width: 768px) {
+  .menu-toggle { display: block; }
+
+  .nav-links {
+    flex-direction: column;
+    display: none;
+    position: absolute;
+    top: 60px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: #222;
+    width: 200px;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+    border-radius: 8px;
+    z-index: 100;
+  }
+
+  .nav-links.active { display: flex; }
+  .nav-links li { margin: 10px 0; }
+  .nav-links li ul { position: static; background: #333; }
+  .nav-links li:hover ul { display: none; }
+}

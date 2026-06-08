@@ -1,0 +1,337 @@
+.collection-container {
+  max-width: 900px;
+  margin: 2rem auto;
+  padding: 1rem 2rem;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  color: #222;
+}
+
+h1 {
+  text-align: center;
+  margin-bottom: 1.5rem;
+  color: #d6336c;
+  font-weight: 700;
+}
+
+.jewel-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 5rem;
+}
+
+.jewel-card {
+  position: relative;
+  overflow: hidden;
+  border-radius: 8px;
+  box-shadow: 0 4px 10px rgba(214, 51, 108, 0.2);
+  cursor: pointer;
+  transition: transform 0.3s ease;
+}
+
+.jewel-card:hover {
+  transform: scale(1.05);
+  box-shadow: 0 8px 20px rgba(214, 51, 108, 0.3);
+}
+
+.jewel-card img {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+.try-on-btn {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;       /* Full width of the parent div */
+  padding: 0.7rem 0;
+  background-color: #d6336ccc;
+  border: none;
+  border-radius: 0 0 8px 8px;  /* Rounded bottom corners */
+  color: white;
+  font-weight: 700;
+  font-size: 1.1rem;
+  opacity: 0.95;
+  transition: background-color 0.3s ease, opacity 0.3s ease;
+  cursor: pointer;
+  text-align: center;
+  z-index: 10;
+}
+
+.try-on-btn:hover {
+  background-color: #f13572dd;
+  opacity: 1;
+}
+
+.jewel-description {
+  padding: 0.5rem 1rem;
+  font-size: 1rem;
+  font-family: cursive;
+  color: #222;
+}
+
+.jewel-description h3 {
+  margin: 0 0 0.3rem;
+  font-weight: 700;
+  color: #d6336c;
+}
+
+.view-screenshots-btn {
+  position: absolute;
+  top: 10rem;
+  right: 5rem;
+  z-index: 100;
+  padding: 10px 16px;
+  background-color: #561646; /* Bootstrap primary blue */
+  color: white;
+  font-weight: 600;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+  box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+  transition: background-color 0.3s ease;
+}
+
+.view-screenshots-btn:hover {
+  background-color: #5f722c;
+}
+
+.view-screenshots-btn:focus {
+  outline: none;
+  box-shadow: 0 0 0 3px rgba(71, 114, 136, 0.5);
+}
+
+
+.modal-overlay {
+  position: fixed;
+  top: 0; left: 0; right: 0; bottom: 0;
+  background: rgba(0,0,0,0.6);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 1000;
+}
+
+.modal-content {
+  background: white;
+  padding: 20px;
+  border-radius: 8px;
+  max-width: 90vw;
+  max-height: 80vh;
+  overflow-y: auto;
+}
+
+.screenshot-gallery {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.screenshot-item {
+  position: relative;
+  display: inline-block;
+}
+
+.screenshot-item button {
+  position: absolute;
+  top: 2px;
+  right: 2px;
+  background: red;
+  color: white;
+  border: none;
+  border-radius: 50%;
+  cursor: pointer;
+  width: 24px;
+  height: 24px;
+  font-weight: bold;
+  line-height: 20px;
+}
+
+.delete-icon {
+  display: inline-block;
+  width: 30px;
+  height: 30px;
+  border: 2px solid red;
+  border-radius: 50%;
+  text-align: center;
+  line-height: 26px;
+  color: red;
+  font-weight: bold;
+  font-size: 20px;
+  cursor: pointer;
+  background-color: transparent;
+}
+
+.modal-content {
+  position: relative; /* make the modal-content relative to position the button */
+  background: white;
+  padding: 20px;
+  border-radius: 8px;
+  max-width: 90vw;
+  max-height: 80vh;
+  overflow-y: auto;
+}
+
+.modal-close-btn {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  background-color: #ff4c4c;
+  border: none;
+  color: white;
+  font-weight: bold;
+  font-size: 18px;
+  padding: 6px 12px;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: background-color 0.3s ease;
+  z-index: 2;
+}
+
+.modal-close-btn:hover {
+  background-color: #e04343;
+  box-shadow: 0 0 8px rgba(255, 76, 76, 0.7);
+}
+
+
+
+.modal-overlay {
+  position: fixed;
+  top: 0; left: 0; right: 0; bottom: 0;
+  background: rgba(0,0,0,0.6);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 1000;
+}
+
+.modal-content {
+  background: white;
+  padding: 20px;
+  border-radius: 8px;
+  max-width: 90vw;
+  max-height: 80vh;
+  overflow-y: auto;
+}
+
+.screenshot-gallery {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.screenshot-item {
+  position: relative;
+  display: inline-block;
+}
+
+.screenshot-item button {
+  position: absolute;
+  top: 2px;
+  right: 2px;
+  background: red;
+  color: white;
+  border: none;
+  border-radius: 50%;
+  cursor: pointer;
+  width: 24px;
+  height: 24px;
+  font-weight: bold;
+  line-height: 20px;
+}
+
+.delete-icon {
+  display: inline-block;
+  width: 30px;
+  height: 30px;
+  border: 2px solid red;
+  border-radius: 50%;
+  text-align: center;
+  line-height: 26px;
+  color: red;
+  font-weight: bold;
+  font-size: 20px;
+  cursor: pointer;
+  background-color: transparent;
+}
+
+.modal-content {
+  position: relative; /* make the modal-content relative to position the button */
+  background: white;
+  padding: 20px;
+  border-radius: 8px;
+  max-width: 90vw;
+  max-height: 80vh;
+  overflow-y: auto;
+}
+
+.modal-close-btn {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  background-color: #ff4c4c;
+  border: none;
+  color: white;
+  font-weight: bold;
+  font-size: 18px;
+  padding: 6px 12px;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: background-color 0.3s ease;
+  z-index: 2;
+}
+
+.modal-close-btn:hover {
+  background-color: #e04343;
+  box-shadow: 0 0 8px rgba(255, 76, 76, 0.7);
+}
+
+.modal-image-overlay {
+  position: fixed;
+  top: 0; left: 0; 
+  width: 100vw; height: 100vh;
+  background: rgba(0,0,0,0.85);
+  display: flex; justify-content: center; align-items: center;
+  z-index: 9999;
+}
+
+.modal-image-overlay img {
+  max-width: 90%;
+  max-height: 90%;
+  border-radius: 8px;
+}
+
+.close-button {
+  position: absolute;
+  top: 20px; right: 30px;
+  padding: 8px 12px;
+  background: #ff4c4c;
+  color: white;
+  border: none;
+  cursor: pointer;
+  border-radius: 5px;
+  font-size: 1rem;
+  font-weight: bold;
+  z-index: 10000;
+}
+
+.spinner {
+  display: inline-block;
+  width: 14px;
+  height: 14px;
+  border: 2px solid #ffffff;
+  border-top-color: transparent;
+  border-radius: 50%;
+  animation: spin 0.7s linear infinite;
+  vertical-align: middle;
+  margin-right: 5px;
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+.try-on-btn:disabled {
+  opacity: 0.7;
+  cursor: not-allowed;
+}

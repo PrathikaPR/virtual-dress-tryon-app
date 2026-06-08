@@ -1,0 +1,58 @@
+<div class="collection-container" style="position: relative;">
+  <h1>Gown Collections</h1>
+
+  <button (click)="openScreenshotModal()" class="view-screenshots-btn">
+    View Screenshots
+  </button>
+
+  <div *ngIf="showModal" class="modal-overlay">
+    <div class="modal-content">
+      <button class="modal-close-btn" (click)="closeScreenshotModal()">Close</button>
+      <h3>Your Gown Screenshots</h3>
+
+      <div class="screenshot-gallery">
+        <div *ngFor="let img of screenshots; let i = index" class="screenshot-item">
+          <img 
+            [src]="img.blob" 
+            alt="Gown Screenshot" 
+            width="200" 
+            (dblclick)="toggleImageModal(img.blob)" />
+          <button class="delete-icon" (click)="deleteScreenshot(i)">-</button>
+        </div>
+      </div>
+
+      <p *ngIf="screenshots.length === 0" style="text-align:center; color:#888;">
+        No screenshots yet.
+      </p>
+
+      <div class="modal-image-overlay" *ngIf="isImageModalOpen" (dblclick)="closeImageModal()">
+        <img [src]="modalImageUrl" alt="Zoomed Screenshot" />
+        <button class="close-button" (click)="closeImageModal()">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="gown-grid">
+    <div class="gown-card" *ngFor="let gown of gowns" 
+         (mouseenter)="gown.showTryOn = true" 
+         (mouseleave)="gown.showTryOn = false">
+      <img [src]="gown.imageSrc" [alt]="gown.name" />
+      <div class="gown-description">
+        <h3>{{gown.name}}</h3>
+        <p>{{gown.description}}</p>
+      </div>
+
+      <!-- ✅ Try On button with spinner -->
+      <button 
+        *ngIf="gown.showTryOn || tryingOnGownId === gown.id" 
+        class="try-on-btn" 
+        [disabled]="isTryingOn"
+        (click)="tryOnGown(gown)">
+        <span *ngIf="tryingOnGownId === gown.id" class="spinner"></span>
+        <span *ngIf="tryingOnGownId !== gown.id">Try On</span>
+        <span *ngIf="tryingOnGownId === gown.id"> Opening...</span>
+      </button>
+
+    </div>
+  </div>
+</div>
